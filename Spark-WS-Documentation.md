@@ -66,3 +66,10 @@ When using websockets, it is often useful to broadcast a message to all clients 
 wsEndpoint( "chat",
     ( session, message ) -> broadcast( session, message ) );
 ```
+
+Or, equivalently (but cooler):
+
+
+```java
+wsEndpoint( "chat", SparkWS::broadcast );
+```
