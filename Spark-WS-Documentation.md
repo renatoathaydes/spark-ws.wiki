@@ -8,7 +8,7 @@ There are different methods to create an endpoint:
   wsEndpoint( "path", ( session, message ) -> { /* handle message received */ } );
   ```
 
-2. provide both  `onStart` and `onMessage` handlers.
+1. provide both  `onStart` and `onMessage` handlers.
 
   ```java
   wsEndpoint( "path",
@@ -16,8 +16,26 @@ There are different methods to create an endpoint:
       ( session, message ) -> { /* handle message received */ } );
   ```
 
-3. provide an `onMessage` handler and an implementation of `javax.websocket.Endpoint`.
-   This option allows you to provide optional handlers for `onClose` and `onError` events.
+1. provide `onStart`, `onMessage` and `onError` handlers.
+
+  ```java
+  wsEndpoint( "path",
+      ( session, config ) -> { /* handle connection started */ },
+      ( session, message ) -> { /* handle message received */ },
+      ( session, error ) -> { /* handle error */ } );
+  ```
+
+1. provide `onStart`, `onMessage`, `onError` and `onClose` handlers.
+
+  ```java
+  wsEndpoint( "path",
+      ( session, config ) -> { /* handle connection started */ },
+      ( session, message ) -> { /* handle message received */ },
+      ( session, error ) -> { /* handle error */ },
+      ( session, closeReason ) -> { /* handle close connection */ } );
+  ```
+
+1. provide an `onMessage` handler and an implementation of `javax.websocket.Endpoint`.
 
   ```java
   wsEndpoint( "path",
