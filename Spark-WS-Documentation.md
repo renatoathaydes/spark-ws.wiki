@@ -1,6 +1,6 @@
 ## Creating endpoints
 
-There are different methods to create an endpoint:
+There are several different methods to create an endpoint:
 
 1. provide an `onMessage` handler.
 
@@ -8,28 +8,28 @@ There are different methods to create an endpoint:
   wsEndpoint( "path", ( session, message ) -> { /* handle message received */ } );
   ```
 
-1. provide both  `onStart` and `onMessage` handlers.
+1. provide both  `onOpen` and `onMessage` handlers.
 
   ```java
   wsEndpoint( "path",
-      ( session, config ) -> { /* handle connection started */ },
+      ( session, config ) -> { /* handle connection opened */ },
       ( session, message ) -> { /* handle message received */ } );
   ```
 
-1. provide `onStart`, `onMessage` and `onError` handlers.
+1. provide `onOpen`, `onMessage` and `onError` handlers.
 
   ```java
   wsEndpoint( "path",
-      ( session, config ) -> { /* handle connection started */ },
+      ( session, config ) -> { /* handle connection opened */ },
       ( session, message ) -> { /* handle message received */ },
       ( session, error ) -> { /* handle error */ } );
   ```
 
-1. provide `onStart`, `onMessage`, `onError` and `onClose` handlers.
+1. provide `onOpen`, `onMessage`, `onError` and `onClose` handlers.
 
   ```java
   wsEndpoint( "path",
-      ( session, config ) -> { /* handle connection started */ },
+      ( session, config ) -> { /* handle connection opened */ },
       ( session, message ) -> { /* handle message received */ },
       ( session, error ) -> { /* handle error */ },
       ( session, closeReason ) -> { /* handle close connection */ } );
@@ -43,7 +43,7 @@ There are different methods to create an endpoint:
           new Endpoint() {
               @Override
               public void onOpen( Session session, EndpointConfig config ) {
-                  // handle connection started
+                  // handle connection opened
               }
 
               @Override
