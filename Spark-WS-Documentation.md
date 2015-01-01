@@ -1,3 +1,39 @@
+## Getting started
+
+Add a dependency to Spark-WS:
+
+```xml
+<dependency>
+    <group>com.athaydes.spark-ws</group>
+    <artifact>spark-ws</artifact>
+    <version>0.1</version>
+</dependency>
+```
+
+Start coding:
+
+```java
+import static com.athaydes.sparkws.SparkWS.wsEndpoint;
+
+public class HelloSparkWS {
+    public static void main(String[] args) {
+        wsEndpoint( "hello", ( session, message ) ->
+            session.getBasicRemote().sendText( "Hello " + message ) );
+    }
+}
+```
+
+Run it using [this web page](http://www.websocket.org/echo.html).
+Set `Location` to `ws://localhost:8025/hello`.
+
+With Spark-WS, it's just as easy to use websockets as using REST with [SparkJava](http://sparkjava.com).
+
+## Stopping the server
+
+Call `stopServer()` to stop the server and clear all endpoints and configuration.
+
+The server may be started again after being stopped by simply creating new endpoints.
+
 ## Creating endpoints
 
 There are several different methods to create an endpoint:
